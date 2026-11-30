@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ことみんカンファレンス〜ことみん生誕祭2026スペシャル〜</title>
+  <meta name="description" content="ことみんのお誕生日会「ことみんカンファレンス〜ことみん生誕祭2026スペシャル〜」。2026年12月14日(月) 19:00〜 大崎で開催！">
+  <meta name="theme-color" content="#f26383">
+
+  <!-- OGP: og:image / og:url は本番ドメイン確定後に絶対URLへ差し替える（CLAUDE.md の TODO 参照） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ことみんカンファレンス〜ことみん生誕祭2026スペシャル〜">
+  <meta property="og:description" content="2026年12月14日(月) 19:00〜 大崎で開催！ことみんのお誕生日会です。">
+  <meta property="og:image" content="/image/kotomin-conference.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kotomin_m">
+
+  <link rel="icon" type="image/svg+xml" href="../image/kotomin-monotone.svg">
+  <link rel="apple-touch-icon" href="../image/kotomin-color.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #f26383;
+      --pink-deep: #d9466b;
+      --pink-soft: #ffd3dc;
+      --pink-bg: #fff3f6;
+      --ink: #4a2a33;
+      --ink-sub: #7d5a64;
+      --white: #ffffff;
+      --star-yellow: #f9cf4a;
+      --star-purple: #b18cf2;
+      --star-green: #6fd35a;
+      --star-blue: #4cc3e6;
+      --radius: 28px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+      color: var(--ink);
+      line-height: 1.85;
+      background-color: var(--pink-bg);
+      background-image: radial-gradient(var(--pink-soft) 2px, transparent 2px);
+      background-size: 26px 26px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--pink-deep); }
+
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 32px 0 56px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero__logo {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      /* 画像の上下余白を詰める */
+      margin-top: -6%;
+      margin-bottom: -6%;
+    }
+
+    .hero__sub {
+      display: inline-block;
+      margin: 0 0 24px;
+      padding: 6px 22px;
+      font-size: clamp(16px, 3.6vw, 22px);
+      font-weight: 800;
+      color: var(--white);
+      background: var(--pink);
+      border-radius: 999px;
+      box-shadow: 0 4px 0 var(--pink-deep);
+    }
+
+    .hero__date {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 48px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      color: var(--pink-deep);
+    }
+
+    .hero__date small {
+      font-size: 0.5em;
+      margin-left: 0.2em;
+    }
+
+    .hero__place {
+      margin: 4px 0 0;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .nobr { display: inline-block; }
+
+    .star {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .star--1 { top: 12%; left: 6%;  background: var(--star-yellow); }
+    .star--2 { top: 22%; right: 7%; background: var(--star-purple); width: 22px; height: 22px; animation-delay: .6s; }
+    .star--3 { bottom: 16%; left: 10%; background: var(--star-blue); width: 20px; height: 20px; animation-delay: 1.2s; }
+    .star--4 { bottom: 10%; right: 12%; background: var(--star-green); animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(.75) rotate(20deg); opacity: .7; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 28px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--white);
+      text-decoration: none;
+      background: var(--pink);
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 var(--pink-deep);
+      cursor: pointer;
+      transition: transform .1s, box-shadow .1s;
+    }
+    .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--pink-deep); }
+    .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--pink-deep); }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+    .btn--ghost {
+      color: var(--pink-deep);
+      background: var(--white);
+      border: 3px solid var(--pink);
+      box-shadow: 0 5px 0 var(--pink-soft);
+    }
+    .btn--ghost:hover { box-shadow: 0 3px 0 var(--pink-soft); }
+
+    /* ---------- Sections ---------- */
+    main { padding-bottom: 40px; }
+
+    .card {
+      position: relative;
+      margin: 0 0 40px;
+      padding: 44px 32px 36px;
+      background: var(--white);
+      border: 4px solid var(--pink);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 0 var(--pink-soft);
+    }
+
+    .card__title {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 4px 28px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.6;
+      white-space: nowrap;
+      color: var(--white);
+      background: var(--pink);
+      border-radius: 999px;
+    }
+
+    .card p { margin: 0 0 1em; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .lead {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      text-align: center;
+    }
+
+    .about__body {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .about__face {
+      width: 140px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid var(--pink);
+      box-shadow: 0 0 0 6px var(--pink-soft);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 1em;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      padding: 2px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-bg);
+      border: 2px solid var(--pink-soft);
+      border-radius: 999px;
+    }
+
+    /* 開催概要 */
+    .info {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 7em 1fr;
+    }
+    .info dt, .info dd {
+      margin: 0;
+      padding: 14px 0;
+      border-bottom: 2px dashed var(--pink-soft);
+    }
+    .info dt {
+      font-weight: 800;
+      color: var(--pink);
+    }
+    .info dd small { color: var(--ink-sub); }
+    .info > :nth-last-child(-n+2) { border-bottom: none; }
+
+    /* タイムテーブル */
+    .timeline {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      left: 9px;
+      width: 4px;
+      background: var(--pink-soft);
+      border-radius: 2px;
+    }
+    .timeline li {
+      position: relative;
+      padding: 0 0 22px 40px;
+    }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      background: var(--white);
+      border: 4px solid var(--pink);
+      border-radius: 50%;
+    }
+    .timeline time {
+      display: block;
+      font-weight: 800;
+      color: var(--pink);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline span { font-weight: 700; }
+    .note {
+      margin-top: 20px !important;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    /* 参加者へのご案内・心得 */
+    .rules {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: rule;
+    }
+    .rules > li {
+      position: relative;
+      padding: 0 0 0 64px;
+      counter-increment: rule;
+    }
+    .rules > li + li {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--pink-soft);
+    }
+    .rules > li::before {
+      content: counter(rule);
+      position: absolute;
+      left: 0;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--pink);
+      border-radius: 50%;
+      box-shadow: 0 4px 0 var(--pink-deep);
+    }
+    .rules > li p { margin: 0 0 .6em; }
+    .rules .note { margin-top: 8px !important; margin-bottom: 0; }
+    .rules__title {
+      margin: 6px 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      line-height: 1.5;
+    }
+    .pink-word {
+      padding: 0 .3em;
+      color: var(--white);
+      background: var(--pink);
+      border-radius: 8px;
+    }
+    @media (max-width: 600px) {
+      .rules > li { padding-left: 52px; }
+      .rules > li::before { width: 38px; height: 38px; font-size: 18px; }
+    }
+
+    /* 参加方法 */
+    .notes {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .notes li {
+      padding-left: 1.2em;
+      text-indent: -1.2em;
+    }
+    .notes li + li { margin-top: 4px; }
+
+    .steps {
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps li {
+      position: relative;
+      padding: 0 0 16px 48px;
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--pink);
+      border-radius: 50%;
+    }
+
+    .dm {
+      margin: 0 0 24px;
+      padding: 20px;
+      text-align: center;
+      background: var(--pink-bg);
+      border: 3px dashed var(--pink);
+      border-radius: 20px;
+    }
+    .dm__label {
+      margin: 0 0 4px !important;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .dm__text {
+      margin: 0 0 16px !important;
+      font-size: clamp(17px, 4.4vw, 22px);
+      font-weight: 800;
+      color: var(--pink-deep);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .dm__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 16px;
+    }
+
+    .hashtag {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pink);
+      text-decoration: none;
+    }
+    .hashtag:hover { text-decoration: underline; }
+
+    .share { margin-top: 10px; }
+
+    .btn--small {
+      min-height: 40px;
+      padding: 6px 20px;
+      font-size: 15px;
+      box-shadow: 0 4px 0 var(--pink-deep);
+    }
+
+    /* Q&A */
+    .faq { margin: 0; }
+    .faq__item + .faq__item {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--pink-soft);
+    }
+    .faq dt, .faq dd {
+      position: relative;
+      margin: 0;
+      padding-left: 48px;
+    }
+    .faq dt {
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.6;
+      color: var(--pink-deep);
+    }
+    .faq dt::before, .faq dd::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      border-radius: 50%;
+    }
+    .faq dt::before {
+      content: "Q";
+      color: var(--white);
+      background: var(--pink);
+    }
+    .faq dd::before {
+      content: "A";
+      color: var(--pink);
+      background: var(--white);
+      border: 3px solid var(--pink);
+    }
+    .faq dd p { margin: 0 0 .6em; }
+    .faq dd p:last-child { margin-bottom: 0; }
+    .faq .note { margin-top: 8px !important; }
+
+    /* アクセス */
+    .map {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      margin-top: 20px;
+      border: 3px solid var(--pink-soft);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .warn {
+      padding: 14px 18px;
+      font-weight: 700;
+      background: #fff7e0;
+      border-left: 6px solid var(--star-yellow);
+      border-radius: 12px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+    .footer img {
+      width: 64px;
+      margin: 0 auto 8px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 20px);
+      padding: 10px 22px;
+      font-weight: 700;
+      color: var(--white);
+      background: var(--ink);
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 600px) {
+      .card { padding: 40px 20px 28px; }
+      .card__title { font-size: 19px; padding: 4px 22px; }
+      .about__body { grid-template-columns: 1fr; }
+      .about__face { width: 110px; margin: 0 auto; }
+      .info { grid-template-columns: 1fr; }
+      .info dt { padding-bottom: 0; border-bottom: none; }
+      .info dd { padding-top: 2px; }
+      .btn { width: 100%; padding: 12px 16px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="star star--1" aria-hidden="true"></span>
+    <span class="star star--2" aria-hidden="true"></span>
+    <span class="star star--3" aria-hidden="true"></span>
+    <span class="star star--4" aria-hidden="true"></span>
+
+    <div class="wrap">
+      <h1 style="margin:0">
+        <img class="hero__logo" src="../image/kotomin-conference.png" width="1920" height="1080" alt="ことみんカンファレンス">
+      </h1>
+      <p class="hero__sub">〜ことみん生誕祭2026スペシャル〜</p>
+      <p class="hero__date">2026.12.14<small>(月)</small> 19:00〜</p>
+      <p class="hero__place"><span class="nobr">大崎駅直結</span> <span class="nobr">ファインディ株式会社 イベントスペース</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card" id="about" aria-labelledby="about-title">
+      <h2 class="card__title" id="about-title">ことみんカンファレンスとは</h2>
+      <p class="lead">ことみんのお誕生日会です！🎂</p>
+      <div class="about__body">
+        <img class="about__face" src="../image/icon.jpg" width="2183" height="2183" alt="ことみん" loading="lazy">
+        <div>
+          <p>みなさんこんにちは！ことみんです！</p>
+          <p>テックカンファレンスが趣味なのでこういうイベントタイトルになっていますが、<strong>技術イベントではありません。</strong>初開催となる今回は「ことみん生誕祭2026スペシャル」として、お誕生日会を開催します！（お誕生日は12月16日です！）</p>
+          <p>参加するのは、ことみんのいろんなお友達です。</p>
+          <ul class="tags">
+            <li>技術コミュニティ（PHP / SRE / 高専キャリア / 北海道 など）</li>
+            <li>お仕事（本業・副業）の繋がり</li>
+            <li>幼馴染・高専時代のお友達</li>
+          </ul>
+          <p>「ことみんのお友達 ↔ ことみんのお友達」で仲良くなってもらえたら嬉しいな〜というコンセプトです。お土産や企画も考えているので、みんなで楽しく温かい会にしましょう！</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="overview" aria-labelledby="overview-title">
+      <h2 class="card__title" id="overview-title">開催概要</h2>
+      <dl class="info">
+        <dt>日時</dt>
+        <dd>2026年12月14日(月)<br>18:30 受付開始 / 19:00 開始</dd>
+        <dt>会場</dt>
+        <dd>ファインディ株式会社 イベントスペース<br><small>大崎駅直結（<a href="#access">アクセス</a>）</small></dd>
+        <dt>参加費</dt>
+        <dd>1人 2,000〜3,000円を予定（前払い）<br><small>口座振込 または PayPay で集金します。具体的な金額・支払い方法は開催1週間前を目処にご案内します。</small></dd>
+        <dt>予定人数</dt>
+        <dd>60〜70名くらい（多くなったら80名くらい）</dd>
+        <dt>主催</dt>
+        <dd>ことみん（個人運営）</dd>
+        <dt>ハッシュタグ</dt>
+        <dd>
+          <a class="hashtag" href="https://x.com/hashtag/%E3%81%93%E3%81%A8%E3%81%BF%E3%82%93%E3%82%AB%E3%83%B3%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9" target="_blank" rel="noopener">#ことみんカンファレンス</a><br>
+          <small>どしどしXにポストしてOKです！</small>
+          <div class="share">
+            <a class="btn btn--small" href="https://x.com/intent/post?hashtags=%E3%81%93%E3%81%A8%E3%81%BF%E3%82%93%E3%82%AB%E3%83%B3%E3%83%95%E3%82%A1%E3%83%AC%E3%83%B3%E3%82%B9" target="_blank" rel="noopener">X でポストする</a>
+          </div>
+        </dd>
+      </dl>
+    </section>
+
+    <section class="card" id="timetable" aria-labelledby="timetable-title">
+      <h2 class="card__title" id="timetable-title">タイムテーブル</h2>
+      <ol class="timeline">
+        <li><time>18:30〜19:00</time><span>受付</span></li>
+        <li><time>19:00〜19:30</time><span>オープニング・ことみんのトーク</span></li>
+        <li><time>19:30〜21:30</time><span>パーティ・コンテンツ</span></li>
+        <li><time>22:00</time><span>完全撤収</span></li>
+      </ol>
+      <p class="note">※ 受付時間は変わりませんが、中身のコンテンツは考え中なので変わるかもしれません！</p>
+    </section>
+
+    <section class="card" id="rules" aria-labelledby="rules-title">
+      <h2 class="card__title" id="rules-title">参加者へのご案内・心得</h2>
+      <ol class="rules">
+        <li>
+          <h3 class="rules__title">ドレスコード「<span class="pink-word">ピンク</span>」</h3>
+          <p>ピンク色の服・ピンク色のプリントや刺繍が入った服を着てくる、またはピンク色のアイテムなどをつけて楽しみましょう！</p>
+          <p class="note">※ 着用は任意です！このために新しい服とか買わなくて全然大丈夫です！<br>ピンクのスタッフTシャツとかたまたま持ってたら着てきてね〜</p>
+        </li>
+        <li>
+          <h3 class="rules__title">交流を楽しみましょう！</h3>
+          <p>この会のコンセプトは<strong>「ことみんのお友達同士で仲良く楽しむ！」</strong>です！</p>
+          <p>はじめましての人とも仲良くしましょう！当日はことみんがいるので、困ったら遠慮なく声をかけてください！</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card" id="join" aria-labelledby="join-title">
+      <h2 class="card__title" id="join-title">参加方法</h2>
+      <p>本イベントは、ことみん知り合い限定招待制イベントとなっています！</p>
+      <p>参加希望の方は、X のことみん（<a href="https://x.com/kotomin_m" target="_blank" rel="noopener">@kotomin_m</a>）宛・または<a href="https://www.facebook.com/mukohira.kotomi" target="_blank" rel="noopener">Facebook Messenger</a>にDMをお送りください！</p>
+      <ol class="steps">
+        <li>X で <a href="https://x.com/kotomin_m" target="_blank" rel="noopener">@kotomin_m</a>、または <a href="https://www.facebook.com/mukohira.kotomi" target="_blank" rel="noopener">Facebook</a> を開く</li>
+        <li>下のメッセージをDMで送る</li>
+        <li>ことみんから詳細をご連絡します！</li>
+      </ol>
+      <div class="dm">
+        <p class="dm__label">DMで送るメッセージ</p>
+        <p class="dm__text" id="dm-text">ことみんカンファレンス参加希望です！</p>
+        <div class="dm__actions">
+          <button type="button" class="btn btn--ghost" id="copy-btn">メッセージをコピー</button>
+          <a class="btn" href="https://x.com/kotomin_m" target="_blank" rel="noopener">X で @kotomin_m を開く</a>
+          <a class="btn" href="https://www.facebook.com/mukohira.kotomi" target="_blank" rel="noopener">Facebook を開く</a>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>※ 招待制イベントのため、申込みが完了していない場合はご参加いただけません。</li>
+        <li>※ 参加費は前払いです。金額・支払い方法は開催1週間前を目処にご案内します。</li>
+        <li>※ 会場の定員に達したら参加できません。キャンセルが出たら参加できる可能性もあります。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="access" aria-labelledby="access-title">
+      <h2 class="card__title" id="access-title">アクセス</h2>
+      <p><strong>ファインディ株式会社 イベントスペース</strong><br>
+        〒141-0032 東京都品川区大崎一丁目2番2号<br>
+        アートヴィレッジ大崎セントラルタワー 5階<br>
+        <strong>大崎駅直結</strong></p>
+      <div class="map">
+        <iframe
+          title="会場の地図"
+          src="https://www.google.com/maps?q=%E3%82%A2%E3%83%BC%E3%83%88%E3%83%B4%E3%82%A3%E3%83%AC%E3%83%83%E3%82%B8%E5%A4%A7%E5%B4%8E%E3%82%BB%E3%83%B3%E3%83%88%E3%83%A9%E3%83%AB%E3%82%BF%E3%83%AF%E3%83%BC&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <section class="card" id="faq" aria-labelledby="faq-title">
+      <h2 class="card__title" id="faq-title">Q&amp;A</h2>
+      <dl class="faq">
+        <div class="faq__item">
+          <dt>会場にはどうやって入ればいいですか？</dt>
+          <dd>
+            <p>入館証などはありません。そのままお越しください！</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>途中から参加・途中で帰ってもいいですか？</dt>
+          <dd>
+            <p>OKです！分かっている場合は事前に教えてください！</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>荷物を置く場所はありますか？</dt>
+          <dd>
+            <p>ファインディさんのイベントスペースにはクロークがあるので、上着や荷物などを預けることができます。</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>キャンセルしたい場合は？</dt>
+          <dd>
+            <p>ことみんのDMへ直接ご連絡ください！</p>
+            <p>お支払い後のキャンセルは、最終精算後に返金できる場合もありますが、難しい場合もあります。予めご了承ください。</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>差し入れは持っていっていいですか？</dt>
+          <dd>
+            <p>ありがとうございます！大歓迎です！みんなが飲める瓶に入ったお酒など、持ち込みOKです！（日本酒・ワイン・シャンパンとか、ソフドリもOK）</p>
+            <p>持ち込む場合は事前に一言連絡いただけると、量の調節ができてありがたいです。</p>
+            <p>ケーキは用意するので、持ってこないでください！</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>プレゼントは持っていっていいですか？</dt>
+          <dd>
+            <p>お誕生日会に来てくれるだけでもすでにプレゼントです！楽しんで帰ってくれたら最高です！</p>
+            <p>物をプレゼントしたいという方はもちろん嬉しいです！持ち帰りやすいものだと助かります！</p>
+          </dd>
+        </div>
+        <div class="faq__item">
+          <dt>プレゼントは何がいいですか？</dt>
+          <dd>
+            <p>聞いてくれた人がいたので回答します！</p>
+            <p>なんでも嬉しいが大前提ですが、コスメ・美容品はなんぼあっても困らないので特に嬉しいです！食べ物、ガジェット、便利グッズ、日用品も嬉しいです！</p>
+            <p>欲しいものリストがあると嬉しいという声もあったので、こちらからでも嬉しいです！</p>
+            <p class="note">※ 欲しいものリストは開催3日前くらいに公開します</p>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card" id="contact" aria-labelledby="contact-title">
+      <h2 class="card__title" id="contact-title">お問い合わせ</h2>
+      <p>質問などあればお気軽にどうぞ！X（<a href="https://x.com/kotomin_m" target="_blank" rel="noopener">@kotomin_m</a>）へのDM、またはその他の直接連絡している手段でご連絡ください。</p>
+      <p class="warn">イベント運営はことみん個人が行っています。会場へ直接お問い合わせすることはしないでください🙏</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <img src="../image/kotomin-monotone.svg" width="64" height="64" alt="">
+    <p>&copy; 2026 ことみんカンファレンス</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // DMメッセージのコピー
+    (function () {
+      var btn = document.getElementById("copy-btn");
+      var text = document.getElementById("dm-text").textContent.trim();
+      var toast = document.getElementById("toast");
+      var timer;
+
+      function show(msg) {
+        toast.textContent = msg;
+        toast.classList.add("is-show");
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove("is-show"); }, 2000);
+      }
+
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { show("コピーしました！"); },
+            function () { show(fallbackCopy() ? "コピーしました！" : "コピーできませんでした…"); }
+          );
+        } else {
+          show(fallbackCopy() ? "コピーしました！" : "コピーできませんでした…");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
