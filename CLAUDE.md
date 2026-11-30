@@ -29,6 +29,7 @@ public/                     ← 公開フォルダ（この中だけがサイト
     icon.jpg                ← ことみんの写真（2183x2183、「ことみんカンファレンスとは」で使う）
   2026-happybirthday/
     index.html              ← 第1回: ことみん生誕祭2026スペシャル
+    image/ogp.png           ← 第1回の OGP 画像（1200x630）
 ```
 
 - 画像のファイル名は**ローマ字か英語の小文字とハイフン**にする（日本語は使わない）。
@@ -68,10 +69,12 @@ python3 -m http.server -d public 8000   # → http://localhost:8000/2026-happybi
 - 手動: `npx wrangler deploy`
 - `docs/` や `CLAUDE.md` は公開フォルダ（`public/`）の外にあるので、サイトには出ない。
 
-## TODO
+## 本番URL・OGP
 
-- 本番ドメインが決まったら、各回の `og:image` を絶対URLにし、`og:url` を追加する
-  （相対パスのままだと X のカードに画像が出ない）。
+- 本番URL: https://kotomin-conference.kotomin-m.workers.dev/ （トップは最新回へ転送）
+- 各回の OGP 画像は `public/<開催スラッグ>/image/ogp.png`（1200x630）。
+- `og:image` / `twitter:image` / `og:url` / `canonical` は本番URLつきの絶対URLで書く
+  （相対パスだと X のカードに画像が出ない）。独自ドメインに変えたらここも全部書き換える。
 
 ## 第1回の情報（2026-happybirthday）
 

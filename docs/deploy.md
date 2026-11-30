@@ -75,8 +75,8 @@ npx wrangler deploy
 2. 使いたいドメイン（例: `conf.example.com`）を入力する
    （ドメインを Cloudflare で管理している必要があります）
 
-ドメインが決まったら、各回のページの `og:image` を絶対URLに直し、`og:url` を追加してください。
-直さないと、X にURLを貼ったときにカードに画像が出ません（[CLAUDE.md](../CLAUDE.md) の TODO にも書いてあります）。
+独自ドメインに変えたら、各回のページの `og:image` / `twitter:image` / `og:url` / `canonical` を新しいドメインに書き換えてください。
+今は `https://kotomin-conference.kotomin-m.workers.dev` で書いています。直さないと、X にURLを貼ったときにカードに画像が出なくなります。
 
 ---
 
@@ -88,7 +88,7 @@ npx wrangler deploy
 - [ ] スマホで開いても横にスクロールしない
 - [ ] 「メッセージをコピー」ボタンでコピーできる
 - [ ] X・Facebook のリンクが正しいページを開く
-- [ ] （ドメイン設定後）X にURLを貼るとカードに画像が出る
+- [ ] X にURLを貼るとカードに画像が出る
 
 ---
 
