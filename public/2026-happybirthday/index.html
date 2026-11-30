@@ -640,6 +640,18 @@
 
     /* ---------- Mobile ---------- */
     @media (max-width: 600px) {
+      /* スマホでは下の2つの星が文字に重なるので、画面の端に寄せる */
+      .star--3 { bottom: 3%; left: 3%; }
+      .star--4 { bottom: 1%; right: 3%; }
+    }
+    /* 小さいスマホ（幅 360px 以下）では、上の文字が1文字だけ折り返さないよう小さくする */
+    @media (max-width: 360px) {
+      .hero__sub { padding: 6px 16px; font-size: 15px; }
+      .hero__date { font-size: 24px; }
+      .hero__place { font-size: 14px; }
+      .lead { font-size: 16px; }
+    }
+    @media (max-width: 600px) {
       .card { padding: 40px 20px 28px; }
       .card__title { font-size: 19px; padding: 4px 22px; }
       .about__body { grid-template-columns: 1fr; }

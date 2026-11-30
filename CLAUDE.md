@@ -19,6 +19,9 @@
 ```
 wrangler.jsonc              ← Cloudflare Workers の設定（公開フォルダ = public/）
 docs/deploy.md              ← デプロイ手順
+assets/                     ← サイトには出さない元素材の保管場所（public/ の外なので公開されない）
+  2026-happybirthday/audio/bgm.wav ← ゲームBGMの元ファイル（サイトでは軽くした bgm.m4a を使う）
+                              wav は .gitignore で git に入れていない（手元にだけある）
 public/                     ← 公開フォルダ（この中だけがサイトに出る）
   _redirects                ← トップ / から最新回へ 302 で転送
   image/                    ← 各回で使い回すロゴ・アイコン
