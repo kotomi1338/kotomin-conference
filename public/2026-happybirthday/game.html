@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>ことみんゲーム｜ことみんカンファレンス</title>
+  <meta name="description" content="上から落ちてくる「こ」「と」「み」「ん」をタップして、30秒で「ことみん」を何回作れるかに挑戦！">
+  <meta name="theme-color" content="#f26383">
+
+  <!-- OGP: URL はすべて本番ドメインつきの絶対URLで書く -->
+  <link rel="canonical" href="https://kotomin-conference.kotomin-m.workers.dev/2026-happybirthday/game.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ことみんカンファレンス">
+  <meta property="og:url" content="https://kotomin-conference.kotomin-m.workers.dev/2026-happybirthday/game.html">
+  <meta property="og:title" content="ことみんゲーム｜ことみんカンファレンス">
+  <meta property="og:description" content="落ちてくる「こ」「と」「み」「ん」をタップして、30秒で「ことみん」を何回作れるかに挑戦！">
+  <meta property="og:image" content="https://kotomin-conference.kotomin-m.workers.dev/2026-happybirthday/image/ogp-game.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kotomin_m">
+  <meta name="twitter:image" content="https://kotomin-conference.kotomin-m.workers.dev/2026-happybirthday/image/ogp-game.png">
+
+  <link rel="icon" type="image/svg+xml" href="../image/kotomin-monotone.svg">
+  <link rel="apple-touch-icon" href="../image/kotomin-color.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div class="game" id="game">
+
+    <!-- 上のバー: スコア・残り時間・今そろっている文字 -->
+    <header class="hud">
+      <div class="hud__row">
+        <div class="hud__score">
+          <span class="hud__label">ことみん</span>
+          <strong id="score">0</strong><span class="hud__unit">回</span>
+        </div>
+        <div class="hud__time">
+          <span class="hud__label">のこり</span>
+          <strong id="time">30</strong><span class="hud__unit">秒</span>
+        </div>
+      </div>
+      <div class="timebar"><div class="timebar__fill" id="timebar"></div></div>
+      <ol class="word" id="word" aria-label="今そろっている文字">
+        <li>こ</li><li>と</li><li>み</li><li>ん</li>
+      </ol>
+    </header>
+
+    <!-- 文字が落ちてくるところ -->
+    <div class="field" id="field">
+      <div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div>
+    </div>
+
+    <!-- スタート画面（音を鳴らすには一度タップしてもらう必要がある） -->
+    <button type="button" class="start" id="start">
+      <img class="start__face" src="../image/kotomin-color.png" width="421" height="420" alt="">
+      <span class="start__title">ことみんゲーム</span>
+      <span class="start__rule">落ちてくる<b>こ・と・み・ん</b>を<br>4つタップして「ことみん」を作ろう！<br><small>同じ文字を2回タップするとやり直し</small></span>
+      <span class="start__btn">タップしてスタート！</span>
+      <span class="start__note">🔊 音が出ます</span>
+    </button>
+
+    <!-- カウントダウン -->
+    <div class="countdown" id="countdown" aria-live="assertive"></div>
+
+    <!-- 音のオン・オフ -->
+    <button type="button" class="sound-btn" id="sound-btn" aria-label="音を消す" aria-pressed="true">🔊</button>
+
+    <!-- 「ことみん！」完成の表示 -->
+    <div class="complete" id="complete" aria-hidden="true">
+      <img class="complete__face" src="../image/kotomin-color.png" width="421" height="420" alt="">
+      <span class="complete__text">ことみん！</span>
+    </div>
+
+    <!-- イベントページへ戻る -->
+    <button type="button" class="back-btn" id="back-btn" aria-label="イベントページへ戻る">
+      <span aria-hidden="true">←</span> 戻る
+    </button>
+
+    <!-- 本当に戻りますか？ -->
+    <div class="modal" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal__box">
+        <p class="modal__title" id="confirm-title">本当に戻りますか？</p>
+        <p class="modal__text">ゲームの途中の記録は残りません。</p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="confirm-no">ゲームを続ける</button>
+          <a class="btn" href="index.html">イベントページへ戻る</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 結果 -->
+    <div class="modal" id="result" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+      <div class="modal__box result">
+        <p class="result__lead">タイムアップ！</p>
+        <!-- 作った数だけ、ことみんの顔が1つずつ落ちてくる -->
+        <div class="result__faces" id="result-faces" aria-hidden="true"></div>
+        <p class="result__title result__later" id="result-title">
+          「ことみん」を<br><strong id="result-score">0</strong>回 作りました！
+        </p>
+        <p class="result__best result__later" id="result-best"></p>
+        <div class="result__actions result__later">
+          <a class="btn" id="share-btn" href="#" target="_blank" rel="noopener">結果を X でポストする</a>
+          <button type="button" class="btn btn--ghost" id="retry-btn">もう一回あそぶ</button>
+          <a class="btn btn--text" href="index.html">イベントページへ戻る</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

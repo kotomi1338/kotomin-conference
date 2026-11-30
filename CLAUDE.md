@@ -30,6 +30,10 @@ public/                     ← 公開フォルダ（この中だけがサイト
   2026-happybirthday/
     index.html              ← 第1回: ことみん生誕祭2026スペシャル
     image/ogp.png           ← 第1回の OGP 画像（1200x630）
+    image/ogp-game.png      ← ことみんゲームの OGP 画像（1200x630）
+    game.html / game.css / game.js ← ことみんゲーム（イベントページ右下の🎮ボタンから開く）
+    audio/                  ← ゲームの音（countdown / bgm / tap1 / tap2 / miss / goal1）
+                              BGM は bgm.wav を軽くした bgm.m4a を使う
 ```
 
 - 画像のファイル名は**ローマ字か英語の小文字とハイフン**にする（日本語は使わない）。

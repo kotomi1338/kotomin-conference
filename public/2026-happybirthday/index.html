@@ -523,9 +523,36 @@
       border-radius: 12px;
     }
 
+    /* ---------- ゲームへのボタン（右下にずっと表示） ---------- */
+    .game-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      color: var(--white);
+      text-decoration: none;
+      background: var(--pink);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 0 5px 0 var(--pink-deep), 0 8px 18px rgba(217, 70, 107, .35);
+      transition: transform .15s;
+    }
+    .game-fab:hover { transform: translateY(-3px) rotate(-6deg); }
+    .game-fab:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--pink-deep); }
+    .game-fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .game-fab__icon { font-size: 28px; line-height: 1; }
+    .game-fab__label { font-size: 11px; font-weight: 800; line-height: 1.2; }
+
     /* ---------- Footer ---------- */
     .footer {
-      padding: 32px 0 48px;
+      padding: 32px 0 112px; /* 右下のゲームボタンに隠れないよう下に余白 */
       text-align: center;
       font-size: 14px;
       color: var(--ink-sub);
@@ -823,6 +850,11 @@
     <p class="footer__secret">このサイトで隠しコマンド「omedeto」を入れると・・・？</p>
     <p class="footer__secret footer__secret--touch">※ スマホの方は、上のことみんの顔を5回タップ！</p>
   </footer>
+
+  <a class="game-fab" href="game.html" aria-label="ことみんゲームであそぶ">
+    <span class="game-fab__icon" aria-hidden="true">🎮</span>
+    <span class="game-fab__label">ゲーム</span>
+  </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
