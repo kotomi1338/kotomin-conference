@@ -23,7 +23,7 @@ git init
 git add .
 git commit -m "ことみんカンファレンスのサイトを作成"
 git branch -M main
-git remote add origin git@github.com:<GitHubのユーザー名>/kotomin-conf.git
+git remote add origin git@github.com:kotomi1338/kotomin-conference.git
 git push -u origin main
 ```
 
@@ -33,7 +33,7 @@ GitHub 側のリポジトリは、先にブラウザで空のものを作って�
 
 1. Cloudflare のダッシュボードで **Workers & Pages** を開く
 2. **作成** → **Pages** → **Git に接続** を選ぶ
-3. GitHub を連携し、`kotomin-conf` リポジトリを選ぶ
+3. GitHub を連携し、`kotomi1338/kotomin-conference` リポジトリを選ぶ
 4. ビルドの設定を次のようにする
 
    | 項目 | 設定する値 |
