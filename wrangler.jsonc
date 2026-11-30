@@ -1,0 +1,10 @@
+// Cloudflare Workers（静的アセット）の設定
+// public/ の中身をそのまま公開する。ビルドは不要。
+// name は Cloudflare 側のプロジェクト名と同じにすること（違うと Git 連携のデプロイが失敗する）。
+{
+  "name": "kotomin-conference",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

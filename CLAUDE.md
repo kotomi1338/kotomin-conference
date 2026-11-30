@@ -10,13 +10,16 @@
   Facebook Messenger（https://www.facebook.com/mukohira.kotomi）に
   「ことみんカンファレンス参加希望です！」とDMしてもらう。
 - **開催ごとに1ページ（ペライチ）**。各回は `/<開催スラッグ>/` で開く。トップ `/` には置かない。
-- **デプロイは Cloudflare Pages**。公開するフォルダは `public/`。
+- **デプロイは Cloudflare Workers（静的アセット）**。公開するフォルダは `public/`。
+  GitHub（kotomi1338/kotomin-conference）の `main` に push すると自動でデプロイされる。
 - ビルドは不要。プレーンな HTML/CSS/JS だけ（フレームワークを入れない）。
 
 ## ディレクトリ構成
 
 ```
-public/                     ← Cloudflare Pages の公開フォルダ
+wrangler.jsonc              ← Cloudflare Workers の設定（公開フォルダ = public/）
+docs/deploy.md              ← デプロイ手順
+public/                     ← 公開フォルダ（この中だけがサイトに出る）
   _redirects                ← トップ / から最新回へ 302 で転送
   image/                    ← 各回で使い回すロゴ・アイコン
     kotomin-conference.png  ← ロゴ（1920x1080、OGP にも使う）
@@ -51,7 +54,7 @@ public/                     ← Cloudflare Pages の公開フォルダ
 ## ローカルで確認する
 
 ```sh
-npx wrangler pages dev public
+npx wrangler dev
 # または
 python3 -m http.server -d public 8000   # → http://localhost:8000/2026-happybirthday/
 ```
@@ -60,9 +63,10 @@ python3 -m http.server -d public 8000   # → http://localhost:8000/2026-happybi
 
 詳しい手順は [docs/deploy.md](docs/deploy.md)。
 
-- Git 連携: Cloudflare Pages のプロジェクト設定で、ビルドコマンドを空にし、出力ディレクトリを `public` にする。
-- 手動: `npx wrangler pages deploy public --project-name kotomin-conf`
-- `docs/` は公開フォルダ（`public/`）の外にあるので、サイトには出ない。
+- `main` に push すると Cloudflare Workers の Git 連携で自動デプロイ（デプロイコマンドは `npx wrangler deploy`）。
+- Cloudflare 側のプロジェクト名と `wrangler.jsonc` の `name`（`kotomin-conference`）は同じにしておく。違うとデプロイが失敗する。
+- 手動: `npx wrangler deploy`
+- `docs/` や `CLAUDE.md` は公開フォルダ（`public/`）の外にあるので、サイトには出ない。
 
 ## TODO
 

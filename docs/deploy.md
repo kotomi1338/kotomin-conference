@@ -1,55 +1,18 @@
-# デプロイ手順（Cloudflare Pages）
+# デプロイ手順（Cloudflare Workers）
 
-このサイトはビルドなしの静的サイトです。`public/` フォルダの中身をそのまま Cloudflare Pages に置けば公開されます。
+このサイトはビルドなしの静的サイトです。`public/` フォルダの中身を、Cloudflare Workers の静的アセットとしてそのまま公開しています。
 
-デプロイのやり方は2通りあります。**最初にどちらかを選んでください。**
-Cloudflare Pages では、片方で作ったプロジェクトをあとからもう片方に切り替えることはできません。
+- リポジトリ: https://github.com/kotomi1338/kotomin-conference
+- Cloudflare 側のプロジェクト名: `kotomin-conference`
+- 設定ファイル: リポジトリ直下の [wrangler.jsonc](../wrangler.jsonc)
 
-| | A. Git 連携（おすすめ） | B. 手元から直接アップロード |
-|---|---|---|
-| 公開のしかた | GitHub に push すると自動で公開 | コマンドを1回打つと公開 |
-| 必要なもの | GitHub のリポジトリ | Node.js（`npx` が使えること） |
-| 向いている場合 | 変更履歴を残したい、何回も更新する | とりあえずすぐ公開したい |
+GitHub と連携しているので、**`main` ブランチに push すると自動で公開されます。**
 
 ---
 
-## A. Git 連携でデプロイする
+## ふだんの更新
 
-### 1. GitHub にリポジトリを作って push する（初回だけ）
-
-```sh
-cd ~/develop/kotomin-conf
-git init
-git add .
-git commit -m "ことみんカンファレンスのサイトを作成"
-git branch -M main
-git remote add origin git@github.com:kotomi1338/kotomin-conference.git
-git push -u origin main
-```
-
-GitHub 側のリポジトリは、先にブラウザで空のものを作っておきます。
-
-### 2. Cloudflare Pages のプロジェクトを作る（初回だけ）
-
-1. Cloudflare のダッシュボードで **Workers & Pages** を開く
-2. **作成** → **Pages** → **Git に接続** を選ぶ
-3. GitHub を連携し、`kotomi1338/kotomin-conference` リポジトリを選ぶ
-4. ビルドの設定を次のようにする
-
-   | 項目 | 設定する値 |
-   |---|---|
-   | 本番ブランチ | `main` |
-   | フレームワーク プリセット | なし（None） |
-   | ビルドコマンド | 空のまま |
-   | ビルド出力ディレクトリ | `public` |
-
-5. **保存してデプロイ** を押す
-
-数十秒で `https://<プロジェクト名>.pages.dev` が発行されます。
-
-### 3. 更新するとき
-
-ファイルを直して `main` に push するだけです。自動でデプロイされます。
+ファイルを直して `main` に push するだけです。
 
 ```sh
 git add .
@@ -57,45 +20,60 @@ git commit -m "Q&Aを追加"
 git push
 ```
 
-`main` 以外のブランチに push すると、本番とは別のプレビュー用URLが発行されます。公開前に確認したいときに使えます。
+デプロイの進み具合は、Cloudflare のダッシュボードで **Workers & Pages** → `kotomin-conference` → **デプロイ** を開くと見られます。
+
+`main` 以外のブランチに push すると、本番とは別のプレビュー用URLでデプロイされます。公開前に確認したいときに使えます。
 
 ---
 
-## B. 手元から直接アップロードする
+## 最初の設定（済み・作り直すとき用）
 
-### 1. Cloudflare にログインする（初回だけ）
+1. Cloudflare のダッシュボードで **Workers & Pages** → **作成** を開く
+2. **Git リポジトリをインポート** を選び、GitHub を連携して `kotomi1338/kotomin-conference` を選ぶ
+3. 設定を次のようにする
 
-```sh
-npx wrangler login
+   | 項目 | 設定する値 |
+   |---|---|
+   | プロジェクト名 | `kotomin-conference`（`wrangler.jsonc` の `name` と同じにする） |
+   | ビルドコマンド | 空のまま |
+   | デプロイコマンド | `npx wrangler deploy`（最初から入っているもの） |
+
+4. **Deploy** を押す
+
+プロジェクト名と `wrangler.jsonc` の `name` が違うと、デプロイが失敗します。名前を変えるときは両方そろえてください。
+
+### wrangler.jsonc の中身
+
+```jsonc
+{
+  "name": "kotomin-conference",        // Cloudflare 側のプロジェクト名
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"            // 公開するフォルダ
+  }
+}
 ```
 
-ブラウザが開くので、Cloudflare のアカウントで許可します。
+`public/` の外にあるファイル（`CLAUDE.md` や `docs/` など）は公開されません。
 
-### 2. デプロイする
+---
 
-```sh
-cd ~/develop/kotomin-conf
-npx wrangler pages deploy public --project-name kotomin-conf
-```
+## 手元から直接デプロイする（予備）
 
-- 初回はプロジェクトがまだないので、作るかどうか聞かれます。そのまま作成してOKです。
-- `kotomin-conf` の部分がプロジェクト名で、URL の `https://kotomin-conf.pages.dev` になります（すでに使われている名前だと、後ろに文字が付きます）。
-
-### 3. 更新するとき
-
-同じコマンドをもう一度打つだけです。
+GitHub 連携が動かないときなどは、手元からもデプロイできます。
 
 ```sh
-npx wrangler pages deploy public --project-name kotomin-conf
+npx wrangler login     # 初回だけ。ブラウザで Cloudflare のアカウントを許可する
+npx wrangler deploy
 ```
 
 ---
 
 ## 独自ドメインを使う場合
 
-1. Cloudflare Pages のプロジェクトを開き、**カスタムドメイン** → **カスタムドメインを設定** を押す
+1. ダッシュボードで `kotomin-conference` を開き、**設定** → **ドメインとルート** → **追加** → **カスタムドメイン**
 2. 使いたいドメイン（例: `conf.example.com`）を入力する
-3. 画面の案内どおりに DNS を設定する（ドメインを Cloudflare で管理していれば自動で設定されます）
+   （ドメインを Cloudflare で管理している必要があります）
 
 ドメインが決まったら、各回のページの `og:image` を絶対URLに直し、`og:url` を追加してください。
 直さないと、X にURLを貼ったときにカードに画像が出ません（[CLAUDE.md](../CLAUDE.md) の TODO にも書いてあります）。
@@ -117,10 +95,10 @@ npx wrangler pages deploy public --project-name kotomin-conf
 ## 公開前に手元で確認する
 
 ```sh
-npx wrangler pages dev public
+npx wrangler dev
 ```
 
-Cloudflare Pages と同じように動くので、`_redirects` による転送も確認できます。
+本番と同じように動くので、`_redirects` による転送も確認できます。
 転送の確認がいらなければ、次のコマンドでも見られます。
 
 ```sh
@@ -132,9 +110,12 @@ python3 -m http.server -d public 8000
 
 ## うまくいかないとき
 
+- **デプロイが失敗する**
+  Cloudflare のプロジェクト名と `wrangler.jsonc` の `name` が同じか確認してください。
+  ダッシュボードのデプロイのログにエラーの内容が出ます。
 - **画像が表示されない**
   画像は `../image/...` のように書く決まりです。`/image/...` だとローカルで表示されないことがあります。
 - **トップ `/` が転送されない**
   `public/_redirects` が `public/` の直下にあるか確認してください。
 - **ページが「404」になる**
-  ビルド出力ディレクトリが `public` になっているか、プロジェクトの設定を確認してください。
+  `wrangler.jsonc` の `assets.directory` が `./public` になっているか確認してください。
